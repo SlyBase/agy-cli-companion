@@ -36,6 +36,10 @@ This adds a tool. It does not change your model provider.
 
 Hermes can call `agy_ask` with one `prompt` string. Each call starts a new agy conversation and returns agy's text answer.
 
+Use `/agy usage` to show quota from `agy usage --json`. Gemini appears first. The CLI reports ChatGPT only in the combined `Claude / GPT` group, so the plugin says that directly below Gemini instead of inventing separate ChatGPT windows.
+
+Use `/agy models` to list model IDs and labels. Use `/agy model` to pick one, or `/agy model <model-id>` to set it directly. The choice is stored in Hermes plugin state and `agy_ask` adds `--model <model-id>` to later calls. Without a saved choice, `agy` uses its own default. This choice changes only `agy_ask`, not the Hermes model provider.
+
 ## Limits and workarounds
 
 - **No resume:** every call is a new session. The plugin does not use `--continue`, `--conversation`, or forks.
@@ -62,6 +66,8 @@ Headless behavior: https://antigravity.google/docs/cli/headless/
 ## Disclosure
 
 The plugin spawns `agy -p` through Hermes' terminal tool. Prompt text goes to Google through `agy` and counts against your subscription. Hermes approvals for the terminal command still apply.
+
+The `/agy` command also runs the read-only commands `agy usage --json` and `agy models` directly, without a shell and with a 20 s timeout. The selected model is stored through Hermes' state service.
 
 The plugin reads no credential files, `.env`, or `auth.json`. It has no self-updater, no core overrides, and no desktop code.
 

@@ -5,9 +5,11 @@ repo: https://github.com/SlyBase/agy-cli-companion
 sha: "<40-hex commit>"
 description: >-
   Run the unmodified Antigravity agy CLI in headless mode as the Hermes tool
-  agy_ask. Disclosure — spawns agy -p through Hermes' terminal tool and sends
-  the supplied prompt to Google through that CLI. No model provider, no
-  credential access, no self-update.
+  agy_ask, with /agy quota display and model picker. Disclosure — spawns agy -p
+  through Hermes' terminal tool and sends the supplied prompt to Google through
+  that CLI. /agy also runs read-only agy usage --json and agy models commands.
+  The selected model is stored through Hermes' state service. No model provider,
+  no credential access, no self-update.
 maintainer: slydlake
 tier: community
 category: tools

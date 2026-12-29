@@ -54,6 +54,18 @@ class HeadlessToolTest(unittest.TestCase):
         self.assertIn("--output-format", argv)
         self.assertEqual(args["timeout"], 600)
 
+    def test_tool_uses_the_saved_model(self):
+        module = _load()
+        tools = FakeTools({"output": "pong\n", "exit_code": 0})
+        services = FakeServices(tools=tools, state={"model": "gemini-helium-high"})
+        with TestHost(module.plugin, services=services) as host:
+            host.call_tool("agy_ask", {"prompt": "Reply pong"})
+
+        _, args = tools.calls[0]
+        argv = shlex.split(args["command"])
+        model_index = argv.index("--model")
+        self.assertEqual(argv[model_index + 1], "gemini-helium-high")
+
     def test_tool_reports_a_failed_cli_run(self):
         module = _load()
         tools = FakeTools({"output": "", "exit_code": 1, "error": "boom"})

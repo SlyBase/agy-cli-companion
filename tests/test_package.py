@@ -1,9 +1,13 @@
 """Packaging contract: public names, public imports and portable source."""
 import ast
 import importlib.util
+import os
 from pathlib import Path
+import subprocess
 import sys
 import unittest
+
+import hermes_sdk
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -56,6 +60,34 @@ class PackageTest(unittest.TestCase):
                 continue
             for name in names:
                 self.assertFalse(name.startswith(("agent", "providers", "hermes_cli")))
+
+    def test_plugin_imports_as_an_isolated_package(self):
+        hermes_root = Path(hermes_sdk.__file__).resolve().parents[1]
+        env = dict(os.environ, PYTHONPATH=str(hermes_root))
+        script = (
+            "import importlib.util, sys; "
+            "from pathlib import Path; "
+            "root = Path(sys.argv[1]); "
+            "spec = importlib.util.spec_from_file_location("
+            "'isolated_agy', root / '__init__.py', "
+            "submodule_search_locations=[str(root)]); "
+            "module = importlib.util.module_from_spec(spec); "
+            "sys.modules[spec.name] = module; "
+            "spec.loader.exec_module(module); "
+            "print(module.plugin is not None)"
+        )
+
+        result = subprocess.run(
+            [sys.executable, "-P", "-c", script, str(ROOT)],
+            capture_output=True,
+            text=True,
+            timeout=30,
+            env=env,
+            cwd=ROOT,
+        )
+
+        self.assertEqual(result.returncode, 0, result.stderr or result.stdout)
+        self.assertIn("True", result.stdout)
 
 
 if __name__ == "__main__":
