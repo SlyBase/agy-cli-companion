@@ -1,0 +1,10 @@
+name: agy-cli-companion
+kind: standalone
+version: 0.1.0
+description: Run the unmodified Antigravity agy CLI headlessly as a Hermes tool
+author: slydlake
+requires_hermes: ">=1.1.1"
+provides_tools:
+  - agy_ask
+provides_hooks: []
+provides_middleware: []

@@ -1,0 +1,23 @@
+# Template for a future NousResearch/hermes-agent catalog PR.
+# Pin sha to the full 40-character commit that review should install.
+name: agy-cli-companion
+repo: https://github.com/SlyBase/agy-cli-companion
+sha: "<40-hex commit>"
+description: >-
+  Run the unmodified Antigravity agy CLI in headless mode as the Hermes tool
+  agy_ask. Disclosure — spawns agy -p through Hermes' terminal tool and sends
+  the supplied prompt to Google through that CLI. No model provider, no
+  credential access, no self-update.
+maintainer: slydlake
+tier: community
+category: tools
+requires_hermes: ">=1.1.1"
+docs_url: https://github.com/SlyBase/agy-cli-companion#readme
+version: "0.1.0"
+readme: true
+capabilities:
+  provides_tools:
+    - agy_ask
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []

@@ -1,0 +1,9 @@
+[project]
+name = "hermes-agy-cli-companion"
+version = "0.1.0"
+description = "Hermes tool for the unmodified Antigravity agy CLI in headless mode"
+readme = "README.md"
+requires-python = ">=3.11"
+license = "MIT"
+authors = [{ name = "slydlake" }]
+dependencies = []
