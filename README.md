@@ -12,9 +12,18 @@ They forbid direct use of Antigravity OAuth tokens in third-party software, runt
 
 - Hermes Agent `>=1.1.1`.
 - `agy` on `PATH`, signed in once with an interactive `agy` session.
-- No GPU is required. An optional local compression model can use a GPU.
+- No GPU is required for `agy_ask`. Optional GPU use is only for the compression workaround below.
 
 ## Install
+
+Check the CLI and sign in once with an interactive session:
+
+```bash
+agy --version
+agy
+```
+
+Then install and enable the plugin:
 
 ```bash
 hermes plugins install SlyBase/agy-cli-companion
@@ -35,6 +44,18 @@ Hermes can call `agy_ask` with one `prompt` string. Each call starts a new agy c
 - **Permissions:** headless `agy` follows your `agy` permission rules and sandbox settings. Review them before use. Hermes approvals for the terminal command still apply. The plugin never passes `--dangerously-skip-permissions`.
 - **Timeout:** the Hermes terminal call has a 600 s timeout.
 - **Quota:** calls count against the signed-in Antigravity account.
+
+### Optional: GPU compression with Ollama
+
+`agy_ask` needs no GPU. For the compression workaround, run Ollama with a local model. Replace `your-model` with its name:
+
+```bash
+hermes config set auxiliary.compression.provider ollama
+hermes config set auxiliary.compression.model your-model
+hermes config set auxiliary.compression.base_url http://127.0.0.1:11434/v1
+```
+
+This changes only Hermes' compression model, not `agy_ask`.
 
 Headless behavior: https://antigravity.google/docs/cli/headless/
 
